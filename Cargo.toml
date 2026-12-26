@@ -22,7 +22,7 @@ serde-saphyr = "=3.2.0"
 thiserror = "=2.0.24"
 clap = { version = "=4.6.10", features = ["derive"] }
 anyhow = "=1.0.105"
-ureq = "=3.6.0"
+ureq = "=3.6.1"
 
 [profile.release]
 opt-level = 3
