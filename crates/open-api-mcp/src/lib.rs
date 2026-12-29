@@ -18,6 +18,7 @@ use open_api_core::{
 };
 
 pub mod http_exec;
+pub mod http_trace;
 
 const PROTOCOL_VERSION: &str = "2024-11-05";
 const SERVER_NAME: &str = "open-api";
@@ -93,6 +94,19 @@ fn tools() -> Value {
                     "vars": {"type": "object", "description": "Extra variables, highest precedence"},
                     "env_file": {"type": "string", "description": "Path to a KEY=VALUE env file"}
                 }
+            }
+        },
+        {
+            "name": "http_trace",
+            "description": "Trace a URL's redirect chain hop by hop (301/302/303/307/308) and return each step's URL, status, Location header and elapsed time, plus the final response. `url` is required (https:// is prepended when missing); `max_hops` caps the chain (default 20); `timeout` is the per-request timeout in seconds (default 10). Steps gathered before a transport failure, redirect loop or the hop cap are still returned, with `error` explaining why the trace stopped.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "url": {"type": "string", "description": "URL to trace (scheme optional)"},
+                    "max_hops": {"type": "integer", "description": "Maximum hops to follow (default 20)"},
+                    "timeout": {"type": "integer", "description": "Per-request timeout in seconds (default 10)"}
+                },
+                "required": ["url"]
             }
         }
     ])
@@ -327,6 +341,22 @@ fn call_tool(name: &str, args: &Value) -> Value {
                 }
             },
         },
+        "http_trace" => {
+            let Some(url) = arg_str(args, "url") else {
+                return tool_error("missing required argument: url");
+            };
+            let max_hops = args
+                .get("max_hops")
+                .and_then(Value::as_u64)
+                .map(|v| v as usize)
+                .unwrap_or(http_trace::DEFAULT_MAX_HOPS);
+            let timeout = args
+                .get("timeout")
+                .and_then(Value::as_u64)
+                .unwrap_or(http_trace::DEFAULT_TIMEOUT_SECS);
+            let report = http_trace::trace(url, max_hops, timeout);
+            tool_result(json!(report))
+        }
         other => tool_error(&format!("unknown tool: {}", other)),
     }
 }

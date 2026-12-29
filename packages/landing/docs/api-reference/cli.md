@@ -4,6 +4,7 @@
 open-api convert <spec> [options]
 open-api preview <spec> [options]
 open-api run <file.http> [options]
+open-api trace <url> [options]
 ```
 
 `convert` emits API client collections; `preview` emits standalone HTML
@@ -47,6 +48,35 @@ open-api run ./requests.http -r "Create user" -v host=staging.api.dev
 open-api run ./requests.http --env-file .env --json
 ```
 
+## `open-api trace`
+
+Traces a URL's redirect chain hop by hop: each `301`/`302`/`303`/`307`/`308`
+response is followed manually and printed with its status, `Location` header and
+elapsed time, ending at the final (non-redirect) response. `https://` is
+prepended when the URL has no scheme. Relative, root-relative and absolute
+`Location` values are all resolved.
+
+| Flag               | Description                                    |
+| ------------------ | ---------------------------------------------- |
+| `--max-hops <n>`   | Maximum redirects to follow (default: `20`)    |
+| `--timeout <secs>` | Per-request timeout in seconds (default: `10`) |
+| `--json`           | Emit machine-readable JSON instead of text     |
+
+Redirect loops and the hop cap are reported as errors after printing the hops
+gathered so far, and the command exits `1`. Non-redirect final responses — even
+`404` or `500` — complete the trace successfully.
+
+```sh
+# Follow a short link's redirect chain
+open-api trace https://bit.ly/example
+
+# Machine-readable output for scripting
+open-api trace example.com --json
+
+# Tighter limits
+open-api trace https://example.com --max-hops 5 --timeout 3
+```
+
 ## Arguments
 
 | Argument | Description                                                      |
@@ -73,11 +103,11 @@ open-api run ./requests.http --env-file .env --json
 
 ## Exit codes
 
-| Code | Meaning                                            |
-| ---- | -------------------------------------------------- |
-| `0`  | Conversion succeeded                               |
-| `1`  | Spec/file could not be parsed, or a request failed |
-| `2`  | CLI usage error                                    |
+| Code | Meaning                                                  |
+| ---- | -------------------------------------------------------- |
+| `0`  | Conversion succeeded                                     |
+| `1`  | Spec/file could not be parsed, or a request/trace failed |
+| `2`  | CLI usage error                                          |
 
 ## Examples
 

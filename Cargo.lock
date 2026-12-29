@@ -424,6 +424,7 @@ name = "open-api-mcp"
 version = "0.0.1"
 dependencies = [
  "open-api-core",
+ "serde",
  "serde_json",
  "ureq",
 ]

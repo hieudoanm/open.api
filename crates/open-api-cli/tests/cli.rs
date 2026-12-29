@@ -564,3 +564,111 @@ fn version_and_help_exit_zero() {
     assert!(help.status.success());
     assert!(String::from_utf8_lossy(&help.stdout).contains("convert"));
 }
+
+// ---- trace ----
+
+use std::io::{BufRead, BufReader};
+use std::net::TcpListener;
+
+/// Mini redirect server: /start → /mid → /final(200), one request per connection.
+fn trace_server() -> String {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = listener.local_addr().unwrap().port();
+    std::thread::spawn(move || {
+        for stream in listener.incoming() {
+            let Ok(mut stream) = stream else { continue };
+            let mut reader = BufReader::new(stream.try_clone().unwrap());
+            let mut request_line = String::new();
+            if reader.read_line(&mut request_line).unwrap_or(0) == 0 {
+                continue;
+            }
+            let mut line = String::new();
+            loop {
+                line.clear();
+                if reader.read_line(&mut line).unwrap_or(0) == 0 || line == "\r\n" {
+                    break;
+                }
+            }
+            let path = request_line.split_whitespace().nth(1).unwrap_or("/");
+            let response = match path {
+                "/start" => "HTTP/1.1 301 Moved Permanently\r\nConnection: close\r\nLocation: /mid\r\nContent-Length: 0\r\n\r\n".to_string(),
+                "/mid" => "HTTP/1.1 302 Found\r\nConnection: close\r\nLocation: /final\r\nContent-Length: 0\r\n\r\n".to_string(),
+                _ => "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Length: 4\r\n\r\ndone".to_string(),
+            };
+            use std::io::Write as _;
+            stream.write_all(response.as_bytes()).unwrap();
+        }
+    });
+    format!("http://127.0.0.1:{}", port)
+}
+
+#[test]
+fn trace_prints_redirect_chain() {
+    let base = trace_server();
+    let output = api()
+        .arg("trace")
+        .arg(format!("{}/start", base))
+        .output()
+        .unwrap();
+
+    assert!(
+        output.status.success(),
+        "{}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    assert!(stdout.contains("301 Moved Permanently"), "{}", stdout);
+    assert!(stdout.contains("302 Found"), "{}", stdout);
+    assert!(stdout.contains("200"), "{}", stdout);
+    assert!(stdout.contains("/final"), "{}", stdout);
+    assert!(stdout.contains("3 hops"), "{}", stdout);
+}
+
+#[test]
+fn trace_json_output() {
+    let base = trace_server();
+    let output = api()
+        .arg("trace")
+        .arg(format!("{}/start", base))
+        .arg("--json")
+        .output()
+        .unwrap();
+
+    assert!(output.status.success());
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    let parsed: serde_json::Value = serde_json::from_str(&stdout).unwrap();
+    assert_eq!(parsed["steps"].as_array().unwrap().len(), 3);
+    assert_eq!(parsed["steps"][0]["status"], 301);
+    assert_eq!(parsed["steps"][0]["location"], "/mid");
+    assert_eq!(parsed["steps"][2]["status"], 200);
+    assert!(parsed["error"].is_null());
+}
+
+#[test]
+fn trace_fails_for_unreachable_host() {
+    let port = {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        listener.local_addr().unwrap().port()
+    };
+    let output = api()
+        .arg("trace")
+        .arg(format!("http://127.0.0.1:{}/x", port))
+        .arg("--timeout")
+        .arg("2")
+        .output()
+        .unwrap();
+
+    assert!(!output.status.success());
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    assert!(stdout.contains("error:"), "{}", stdout);
+}
+
+#[test]
+fn trace_help_lists_flags() {
+    let output = api().args(["trace", "--help"]).output().unwrap();
+    assert!(output.status.success());
+    let stdout = String::from_utf8(output.stdout).unwrap();
+    assert!(stdout.contains("--max-hops"));
+    assert!(stdout.contains("--timeout"));
+    assert!(stdout.contains("--json"));
+}

@@ -6,5 +6,6 @@ edition.workspace = true
 
 [dependencies]
 open-api-core = { path = "../open-api-core" }
+serde.workspace = true
 serde_json.workspace = true
 ureq.workspace = true

@@ -8,7 +8,7 @@ use open_api_core::{
     convert_openapi, merge_variables, parse_http, parse_http_env, prepare_http, select_http,
     ClientFormat, ConvertOptions,
 };
-use open_api_mcp::http_exec;
+use open_api_mcp::{http_exec, http_trace};
 use std::collections::HashMap;
 
 #[derive(Parser)]
@@ -84,6 +84,20 @@ enum Commands {
         #[arg(long)]
         json: bool,
     },
+    /// Trace a URL's redirect chain hop by hop
+    Trace {
+        /// URL to trace (`https://` is prepended when missing)
+        url: String,
+        /// Maximum redirects to follow before giving up
+        #[arg(long, default_value_t = http_trace::DEFAULT_MAX_HOPS)]
+        max_hops: usize,
+        /// Per-request timeout in seconds
+        #[arg(long, default_value_t = http_trace::DEFAULT_TIMEOUT_SECS)]
+        timeout: u64,
+        /// Emit machine-readable JSON instead of text
+        #[arg(long)]
+        json: bool,
+    },
     /// Run the MCP server over stdio (JSON-RPC 2.0)
     Mcp,
 }
@@ -110,6 +124,12 @@ fn run() -> Result<()> {
             env_file,
             json,
         } => run_http(&input, request.as_deref(), &vars, env_file.as_deref(), json)?,
+        Commands::Trace {
+            url,
+            max_hops,
+            timeout,
+            json,
+        } => run_trace(&url, max_hops, timeout, json)?,
         Commands::Mcp => {
             open_api_mcp::serve().context("MCP server failed")?;
         }
@@ -366,6 +386,48 @@ fn run_http(
     }
     if had_error {
         anyhow::bail!("one or more requests failed");
+    }
+    Ok(())
+}
+
+fn run_trace(url: &str, max_hops: usize, timeout: u64, json: bool) -> Result<()> {
+    let report = http_trace::trace(url, max_hops, timeout);
+
+    if json {
+        println!("{}", serde_json::to_string_pretty(&report)?);
+    } else {
+        println!("### trace {}", report.url);
+        println!();
+        for (index, step) in report.steps.iter().enumerate() {
+            println!("{}. {}", index + 1, step.url);
+            let reason = if step.reason.is_empty() {
+                String::new()
+            } else {
+                format!(" {}", step.reason)
+            };
+            println!("   → {}{} ({} ms)", step.status, reason, step.elapsed_ms);
+            if let Some(location) = &step.location {
+                println!("   location: {}", location);
+            }
+        }
+        if let Some(error) = &report.error {
+            println!();
+            println!("error: {}", error);
+        } else if let Some(last) = report.steps.last() {
+            println!();
+            println!(
+                "final: {} {} ({} hop{})",
+                last.status,
+                last.url,
+                report.steps.len(),
+                if report.steps.len() == 1 { "" } else { "s" }
+            );
+        }
+        println!();
+    }
+
+    if report.error.is_some() {
+        anyhow::bail!("trace did not complete");
     }
     Ok(())
 }

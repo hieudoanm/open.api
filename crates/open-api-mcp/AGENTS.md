@@ -7,10 +7,17 @@ conversion as tools over stdio. Part of the `open-api-*` workspace.
 
 - `src/lib.rs` — stdio JSON-RPC loop (`serve()`); protocol handling in
   `handle_message`/`call_tool`.
-- `src/http_exec.rs` — ureq transport for `.http` requests: `execute` takes
-  an `open_api_core::PreparedRequest` and returns `HttpResponse` (status,
-  headers, body, elapsed). Non-2xx is `Ok`; only transport failures are
-  `Err`. Shared by `open-api run` and the `http_run` tool.
+- `src/http_exec.rs` — ureq transport for `.http` requests: `execute` takes an
+  `open_api_core::PreparedRequest` and returns `HttpResponse` (status, headers,
+  body, elapsed). Non-2xx is `Ok`; only transport failures are `Err`. Shared by
+  `open-api run` and the `http_run` tool.
+- `src/http_trace.rs` — redirect-chain tracer: `trace` follows a URL's redirects
+  manually (agent with `max_redirects(0)`), recording each hop's status,
+  `Location` and elapsed time as `TraceStep`s in a `TraceReport`. Loops, the hop
+  cap and transport failures stop the trace early and land in `report.error`
+  with the steps gathered so far — it never returns `Err`.
+  `normalize_url`/`resolve_location`/`is_redirect_status` are pure helpers.
+  Shared by `open-api trace` and the `http_trace` tool.
 
 ## Commands
 
@@ -34,14 +41,13 @@ printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
   `http_exec`). All real work goes through `open-api-core` (`parse_openapi`,
   `convert_openapi`, `ClientFormat`, `parse_http`, `prepare_http`,
   `select_http`) — no duplicated logic.
-- Tool names: `list_formats`, `openapi_info`, `convert_openapi`,
-  `http_parse`, `http_prepare`, `http_run` — keep them stable; MCP clients
-  cache schemas. The `http_*` tools take `source` or `path` (a `.http`
-  file), optional `request` selector, `vars` (JSON object, highest
-  precedence), and `env_file` (KEY=VALUE). Variable precedence:
-  env_file < file `@vars` < `vars`.
-- `convert_openapi` returns generated files as `{format, path, content}`
-  JSON — it never writes to disk; the caller decides where output lands.
+- Tool names: `list_formats`, `openapi_info`, `convert_openapi`, `http_parse`,
+  `http_prepare`, `http_run`, `http_trace` — keep them stable; MCP clients cache
+  schemas. The `http_*` tools take `source` or `path` (a `.http` file), optional
+  `request` selector, `vars` (JSON object, highest precedence), and `env_file`
+  (KEY=VALUE). Variable precedence: env_file < file `@vars` < `vars`.
+- `convert_openapi` returns generated files as `{format, path, content}` JSON —
+  it never writes to disk; the caller decides where output lands.
 - Spec input is `source` (inline text) or `path` (file on disk) — there is no
   URL fetching, matching the CLI.
 
