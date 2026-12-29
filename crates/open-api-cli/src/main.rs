@@ -1,3 +1,5 @@
+mod figlet;
+
 use std::fs;
 use std::io::{self, Read};
 use std::path::{Path, PathBuf};
@@ -103,6 +105,7 @@ enum Commands {
 }
 
 fn main() {
+    eprintln!("{}", figlet::self_banner());
     if let Err(error) = run() {
         eprintln!("open.api: {error:#}");
         std::process::exit(1);
