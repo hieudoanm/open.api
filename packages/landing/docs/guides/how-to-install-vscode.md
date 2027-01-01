@@ -1,7 +1,7 @@
 # How to install the open.api extension for VS Code
 
-The `open-api-vscode` extension adds commands and a sidebar tree for converting
-OpenAPI specs without leaving the editor.
+The `@open.api/open-api-vscode` extension adds commands and a sidebar tree for
+converting OpenAPI specs without leaving the editor.
 
 ## Option 1: install script (recommended)
 

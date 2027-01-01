@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { http_parse, http_prepare } from '@open-api/wasm';
+import { http_parse, http_prepare } from '@open.api/wasm';
 import { ensureWasm } from './wasm';
 
 const HTTP_RE = /\.(http|rest)$/i;

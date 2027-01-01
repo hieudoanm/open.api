@@ -1,4 +1,4 @@
-import init from '@open-api/wasm';
+import init from '@open.api/wasm';
 
 export interface WasmFile {
   format: string;

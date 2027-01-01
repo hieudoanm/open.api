@@ -1,5 +1,5 @@
 {
-  "name": "@open-api/wasm",
+  "name": "@open.api/wasm",
   "version": "0.0.1",
   "description": "open.api - WebAssembly bindings for open-api-core",
   "types": "./pkg/open_api_wasm.d.ts",

@@ -1,5 +1,5 @@
 {
-  "name": "@open-api/workspace",
+  "name": "@open.api/workspace",
   "version": "0.0.1",
   "private": true,
   "description": "open.api - OpenAPI to API client collections",

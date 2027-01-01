@@ -217,7 +217,7 @@ importers:
 
   packages/extensions/editors/vscode:
     dependencies:
-      '@open-api/wasm':
+      '@open.api/wasm':
         specifier: workspace:*
         version: link:../../../../crates/open-api-wasm
     devDependencies:
@@ -257,7 +257,7 @@ importers:
 
   packages/landing:
     dependencies:
-      '@open-api/wasm':
+      '@open.api/wasm':
         specifier: workspace:*
         version: link:../../crates/open-api-wasm
       '@tailwindcss/typography':

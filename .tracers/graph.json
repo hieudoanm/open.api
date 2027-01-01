@@ -14309,9 +14309,9 @@
       "language": "typescript"
     },
     {
-      "id": "external:unknown:@open-api/wasm",
+      "id": "external:unknown:@open.api/wasm",
       "kind": "external_symbol",
-      "name": "@open-api/wasm",
+      "name": "@open.api/wasm",
       "language": "typescript"
     },
     {
@@ -78816,7 +78816,7 @@
     },
     {
       "source": "file:packages/extensions/editors/vscode/src/extension.ts",
-      "target": "external:unknown:@open-api/wasm",
+      "target": "external:unknown:@open.api/wasm",
       "kind": "imports",
       "status": "resolved_external",
       "origin": "import",
@@ -79369,7 +79369,7 @@
     },
     {
       "source": "file:packages/extensions/editors/vscode/src/http.ts",
-      "target": "external:unknown:@open-api/wasm",
+      "target": "external:unknown:@open.api/wasm",
       "kind": "imports",
       "status": "resolved_external",
       "origin": "import",
@@ -79488,7 +79488,7 @@
     },
     {
       "source": "file:packages/extensions/editors/vscode/src/wasm.ts",
-      "target": "external:unknown:@open-api/wasm",
+      "target": "external:unknown:@open.api/wasm",
       "kind": "imports",
       "status": "resolved_external",
       "origin": "import",
@@ -82823,7 +82823,7 @@
     },
     {
       "source": "file:packages/landing/src/app/app/converter/converter.tsx",
-      "target": "external:unknown:@open-api/wasm",
+      "target": "external:unknown:@open.api/wasm",
       "kind": "imports",
       "status": "resolved_external",
       "origin": "import",
@@ -84009,7 +84009,7 @@
     },
     {
       "source": "file:packages/landing/src/app/app/previewer/previewer.tsx",
-      "target": "external:unknown:@open-api/wasm",
+      "target": "external:unknown:@open.api/wasm",
       "kind": "imports",
       "status": "resolved_external",
       "origin": "import",
@@ -84593,7 +84593,7 @@
     },
     {
       "source": "file:packages/landing/src/app/app/shared.ts",
-      "target": "external:unknown:@open-api/wasm",
+      "target": "external:unknown:@open.api/wasm",
       "kind": "imports",
       "status": "resolved_external",
       "origin": "import",
@@ -178329,7 +178329,7 @@
     },
     {
       "source": "function:packages/extensions/editors/vscode/src/extension.ts::convertSpec",
-      "target": "external:unresolved:@open-api/wasm.convert",
+      "target": "external:unresolved:@open.api/wasm.convert",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -178350,7 +178350,7 @@
     },
     {
       "source": "function:packages/extensions/editors/vscode/src/extension.ts::convertSpec",
-      "target": "external:unresolved:@open-api/wasm.convert_all",
+      "target": "external:unresolved:@open.api/wasm.convert_all",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -178602,7 +178602,7 @@
     },
     {
       "source": "function:packages/extensions/editors/vscode/src/extension.ts::pickFormat",
-      "target": "external:unresolved:@open-api/wasm.formats",
+      "target": "external:unresolved:@open.api/wasm.formats",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -179268,7 +179268,7 @@
     },
     {
       "source": "function:packages/extensions/editors/vscode/src/http.ts::parseFile",
-      "target": "external:unresolved:@open-api/wasm.http_parse",
+      "target": "external:unresolved:@open.api/wasm.http_parse",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -179562,7 +179562,7 @@
     },
     {
       "source": "function:packages/extensions/editors/vscode/src/http.ts::runHttp",
-      "target": "external:unresolved:@open-api/wasm.http_prepare",
+      "target": "external:unresolved:@open.api/wasm.http_prepare",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -179952,7 +179952,7 @@
     },
     {
       "source": "function:packages/extensions/editors/vscode/src/wasm.ts::ensureWasm",
-      "target": "external:unresolved:@open-api/wasm.initSync",
+      "target": "external:unresolved:@open.api/wasm.initSync",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -183978,7 +183978,7 @@
     },
     {
       "source": "function:packages/landing/src/app/app/converter/converter.tsx::ConverterApp",
-      "target": "external:unresolved:@open-api/wasm.openapi_info",
+      "target": "external:unresolved:@open.api/wasm.openapi_info",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -185268,7 +185268,7 @@
     },
     {
       "source": "function:packages/landing/src/app/app/converter/converter.tsx::ConverterApp.inspect",
-      "target": "external:unresolved:@open-api/wasm.openapi_info",
+      "target": "external:unresolved:@open.api/wasm.openapi_info",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -185802,7 +185802,7 @@
     },
     {
       "source": "function:packages/landing/src/app/app/converter/converter.tsx::ConverterApp.runConvert",
-      "target": "external:unresolved:@open-api/wasm.convert",
+      "target": "external:unresolved:@open.api/wasm.convert",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -185823,7 +185823,7 @@
     },
     {
       "source": "function:packages/landing/src/app/app/converter/converter.tsx::ConverterApp.runConvert",
-      "target": "external:unresolved:@open-api/wasm.convert_all",
+      "target": "external:unresolved:@open.api/wasm.convert_all",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -185844,7 +185844,7 @@
     },
     {
       "source": "function:packages/landing/src/app/app/converter/converter.tsx::ConverterApp.runConvert",
-      "target": "external:unresolved:@open-api/wasm.openapi_info",
+      "target": "external:unresolved:@open.api/wasm.openapi_info",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -186546,7 +186546,7 @@
     },
     {
       "source": "function:packages/landing/src/app/app/previewer/previewer.tsx::PreviewerApp",
-      "target": "external:unresolved:@open-api/wasm.openapi_info",
+      "target": "external:unresolved:@open.api/wasm.openapi_info",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -187794,7 +187794,7 @@
     },
     {
       "source": "function:packages/landing/src/app/app/previewer/previewer.tsx::PreviewerApp.inspect",
-      "target": "external:unresolved:@open-api/wasm.openapi_info",
+      "target": "external:unresolved:@open.api/wasm.openapi_info",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -188391,7 +188391,7 @@
     },
     {
       "source": "function:packages/landing/src/app/app/previewer/previewer.tsx::PreviewerApp.runConvert",
-      "target": "external:unresolved:@open-api/wasm.convert",
+      "target": "external:unresolved:@open.api/wasm.convert",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -188412,7 +188412,7 @@
     },
     {
       "source": "function:packages/landing/src/app/app/previewer/previewer.tsx::PreviewerApp.runConvert",
-      "target": "external:unresolved:@open-api/wasm.convert_all",
+      "target": "external:unresolved:@open.api/wasm.convert_all",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -188433,7 +188433,7 @@
     },
     {
       "source": "function:packages/landing/src/app/app/previewer/previewer.tsx::PreviewerApp.runConvert",
-      "target": "external:unresolved:@open-api/wasm.openapi_info",
+      "target": "external:unresolved:@open.api/wasm.openapi_info",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",
@@ -188769,7 +188769,7 @@
     },
     {
       "source": "function:packages/landing/src/app/app/shared.ts::ensureWasm",
-      "target": "external:unresolved:@open-api/wasm.default",
+      "target": "external:unresolved:@open.api/wasm.default",
       "kind": "calls",
       "status": "resolved_internal",
       "origin": "lexical",

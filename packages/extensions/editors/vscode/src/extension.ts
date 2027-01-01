@@ -1,6 +1,6 @@
 import * as path from 'node:path';
 import * as vscode from 'vscode';
-import { convert, convert_all, formats } from '@open-api/wasm';
+import { convert, convert_all, formats } from '@open.api/wasm';
 import { registerHttp } from './http';
 import { ensureWasm } from './wasm';
 

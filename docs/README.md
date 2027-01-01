@@ -30,10 +30,10 @@ Delivery roadmap
 ## 1. Product vision
 
 open.api converts OpenAPI 3.x specifications into ready-to-import API client
-collections (Postman, Bruno, Insomnia, Hoppscotch, REST Client, Thunder
-Client, Yaak, Hurl, Kreya, curl) and standalone browsable API documentation
-(Swagger UI, ReDoc, Scalar, Stoplight Elements, RapiDoc). One Rust core powers
-a CLI, an MCP server, editor extensions, and no-install browser apps.
+collections (Postman, Bruno, Insomnia, Hoppscotch, REST Client, Thunder Client,
+Yaak, Hurl, Kreya, curl) and standalone browsable API documentation (Swagger UI,
+ReDoc, Scalar, Stoplight Elements, RapiDoc). One Rust core powers a CLI, an MCP
+server, editor extensions, and no-install browser apps.
 
 ## 2. Target users
 
@@ -45,7 +45,8 @@ a CLI, an MCP server, editor extensions, and no-install browser apps.
 
 ## 3. Scope and priorities
 
-- **P0** — `open-api convert` for all ten client formats; `open-api preview` doc sites.
+- **P0** — `open-api convert` for all ten client formats; `open-api preview` doc
+  sites.
 - **P1** — MCP server, editor extensions, browser apps, batch/stdin workflows.
 
 ## 4. Functional requirements
@@ -70,7 +71,7 @@ See [`01-requirements.md`](01-requirements.md).
 | ---------------- | ---------------------------------------------------- |
 | `open-api` CLI   | Convert specs → collections/docs; stdin/stdout aware |
 | `open-api-mcp`   | MCP stdio JSON-RPC server over `open-api-core`       |
-| `@open-api/wasm` | WASM bindings → landing web apps + editor extensions |
+| `@open.api/wasm` | WASM bindings → landing web apps + editor extensions |
 | Landing `/app`   | No-install converter and previewer in the browser    |
 
 ## 7. Technical architecture
@@ -79,8 +80,8 @@ See [`04-architecture.md`](04-architecture.md) .
 
 ## 8. Current implementation status
 
-All ten client formats and five doc formats are implemented; CLI, MCP,
-WASM, three editor extensions, and two browser apps ship from one core.
+All ten client formats and five doc formats are implemented; CLI, MCP, WASM,
+three editor extensions, and two browser apps ship from one core.
 
 ## 9. Non-functional requirements
 
@@ -96,7 +97,8 @@ See [`09-testing-strategy.md`](09-testing-strategy.md).
 
 ## 12. Deployment
 
-See [`11-deployment.md`](11-deployment.md) and [`12-operations.md`](12-operations.md).
+See [`11-deployment.md`](11-deployment.md) and
+[`12-operations.md`](12-operations.md).
 
 ## 13. Contributing
 

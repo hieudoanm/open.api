@@ -1,5 +1,5 @@
 {
-  "name": "open-api-vscode",
+  "name": "@open.api/@open.api/open-api-vscode",
   "displayName": "open.api",
   "icon": "icons/icon.png",
   "description": "Convert OpenAPI 3.x specs into API client collections (Postman, Bruno, Insomnia, and more)",
@@ -111,7 +111,7 @@
     "clean": "rimraf dist build"
   },
   "dependencies": {
-    "@open-api/wasm": "workspace:*"
+    "@open.api/wasm": "workspace:*"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

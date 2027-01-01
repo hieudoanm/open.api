@@ -24,7 +24,7 @@ Topics: `openapi`, `rust`, `cli`, `postman`, `api-clients`, `wasm`, `mcp`
 - **Browsable docs** — `open-api preview` emits standalone HTML doc sites
   (Swagger UI, ReDoc, Scalar, Stoplight Elements, RapiDoc).
 - **Editor extensions** — VS Code, Zed and JetBrains plugins drive the same
-  converter through `@open-api/wasm` / the CLI.
+  converter through `@open.api/wasm` / the CLI.
 - **MCP server** — `open-api-mcp` exposes the converter tools over stdio
   JSON-RPC for LLM clients.
 - **No-install web apps** — `/app/converter` and `/app/previewer` on the landing
@@ -47,9 +47,10 @@ Or from source:
 cargo install --path crates/open-api-cli
 ```
 
-Editor extensions live in `packages/extensions/`: `vscode` (`open-api-vscode`,
-WASM in-editor), `zed` (`open-api-zed`, embeds `open-api-core`), and `jetbrains`
-(`io.github.hieudoanm.openapi.idea`, shells out to the `open-api` CLI).
+Editor extensions live in `packages/extensions/`: `vscode`
+(`@open.api/open-api-vscode`, WASM in-editor), `zed` (`open-api-zed`, embeds
+`open-api-core`), and `jetbrains` (`io.github.hieudoanm.openapi.idea`, shells
+out to the `open-api` CLI).
 
 ### Quick start
 

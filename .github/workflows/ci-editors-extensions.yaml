@@ -54,7 +54,7 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Package VS Code extension
-        run: pnpm --filter open-api-vscode run package
+        run: pnpm --filter @open.api/open-api-vscode run package
 
       - name: Upload extension artifact
         uses: actions/upload-artifact@v7.0.2

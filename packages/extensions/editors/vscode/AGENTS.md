@@ -3,7 +3,7 @@
 VS Code extension: **open.api: Convert OpenAPI Spec** + **open.api: Run .http
 Request**. Converts OpenAPI 3.x JSON/YAML specs to API client collections and
 HTML docs previews, and executes `.http` request files, with the same
-`@open-api/wasm` build used by the CLI, landing converter, and browser tools.
+`@open.api/wasm` build used by the CLI, landing converter, and browser tools.
 
 ## Layout
 
@@ -16,7 +16,7 @@ HTML docs previews, and executes `.http` request files, with the same
   `fetch` execution, report to the `open-api HTTP` output channel
 - `src/wasm.ts` — shared `ensureWasm()` (`initSync` once) used by both
 - `scripts/build.mjs` — esbuild CJS bundle; `vscode` stays external,
-  `@open-api/wasm` is bundled, `open_api_wasm_bg.wasm` is copied to `dist/`
+  `@open.api/wasm` is bundled, `open_api_wasm_bg.wasm` is copied to `dist/`
 - `dist/` — build output (gitignored); `main` points here
 
 ## Commands
@@ -34,9 +34,9 @@ pnpm package      # → build/extension-vscode-open-api.vsix
 - Wasm init uses `initSync(bytes)` — never the default `init()`, which would try
   `fetch(new URL('open_api_wasm_bg.wasm', import.meta.url))` and fail in the CJS
   bundle.
-- `package.json` `name` must be unscoped (`open-api-vscode`) — vsce rejects
-  `@scope/*`.
-- `vsce package` needs `--no-dependencies` (workspace `@open-api/wasm` is
+- `package.json` `name` must be unscoped (`@open.api/open-api-vscode`) — vsce
+  rejects `@scope/*`.
+- `vsce package` needs `--no-dependencies` (workspace `@open.api/wasm` is
   bundled, and npm can't resolve `workspace:*`), and the `--out` dir must exist
   first (`mkdir -p build`).
 - `@types/vscode` must not exceed `engines.vscode` or vsce fails.

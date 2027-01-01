@@ -1,6 +1,6 @@
 'use client';
 
-import { convert, convert_all, openapi_info } from '@open-api/wasm';
+import { convert, convert_all, openapi_info } from '@open.api/wasm';
 import { strToU8, zipSync } from 'fflate';
 import type { ChangeEvent, DragEvent, FC } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';

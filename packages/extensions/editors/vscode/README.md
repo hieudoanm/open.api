@@ -4,7 +4,7 @@ Convert OpenAPI 3.x specs (JSON or YAML) into ready-to-import API client
 collections — Postman, Bruno, Insomnia, Hoppscotch, REST Client, Thunder Client,
 Yaak, Hurl, Kreya, curl, plus standalone HTML docs previews (Swagger UI, Redoc,
 Scalar, Stoplight, RapiDoc) — powered by the same
-[`@open-api/wasm`](../../../crates/open-api-wasm) build used by the CLI, landing
+[`@open.api/wasm`](../../../crates/open-api-wasm) build used by the CLI, landing
 page converter, and browser app.
 
 ## Usage

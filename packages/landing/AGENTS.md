@@ -18,7 +18,7 @@ conventions.
     Elements, RapiDoc) via the same WASM build
   - `app/converter.tsx`, `app/previewer/previewer.tsx`, `app/shared.ts` — the
     client components behind those routes
-- `@open-api/wasm` — workspace dependency backed by `crates/open-api-wasm`; its
+- `@open.api/wasm` — workspace dependency backed by `crates/open-api-wasm`; its
   generated `pkg/` bindings are gitignored and built with `make build-wasm`
   (needs the `wasm32-unknown-unknown` Rust target and `wasm-bindgen` CLI)
 - `src/app/docs/[[...slug]]/page.tsx` — docs catch-all; renders every Markdown
@@ -43,7 +43,7 @@ pnpm run lint && pnpm run typecheck && pnpm run test
 pnpm run test:coverage   # vitest + v8 coverage; thresholds 80% (stmts/branch/funcs/lines)
 
 # rebuild the wasm package consumed by /app (from repo root or crates/open-api-wasm)
-pnpm --filter @open-api/wasm run build:wasm
+pnpm --filter @open.api/wasm run build:wasm
 ```
 
 ## Conventions

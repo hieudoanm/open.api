@@ -10,7 +10,7 @@ static-export site with Tailwind CSS v4 + DaisyUI, deployed to GitHub Pages at
   converter + Swagger UI preview), `docs/[[...slug]]/page.tsx` (docs site),
   `api/search-index/route.ts` (docs search index), `not-found.tsx`,
   `icon.svg`/`favicon.ico` conventions
-- `@open-api/wasm` — workspace dependency backed by `crates/open-api-wasm`; the
+- `@open.api/wasm` — workspace dependency backed by `crates/open-api-wasm`; the
   browser converter imports it and CI builds `pkg/` before `pnpm run build`
 - `src/app/globals.css` — Tailwind v4 import + DaisyUI `open-api` theme (indigo
   primary) + docs prose tokens
